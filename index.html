@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Website | Online Store</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <a href="#" class="logo">MY<span>STORE.</span></a>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 Cart <span id="cart-count">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="tagline">WELCOME TO MY STORE</p>
+        <h1>Discover Your<br>Perfect Style.</h1>
+        <p>Explore our latest collection of premium products at amazing prices.</p>
+        <a href="#products" class="shop-btn">Shop Now →</a>
+      </div>
+      <div class="hero-image"></div>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="section-heading">
+        <div>
+          <p class="tagline">OUR COLLECTION</p>
+          <h2>Featured Products</h2>
+        </div>
+        <input
+          type="search"
+          id="search"
+          placeholder="Search products..."
+          oninput="renderProducts()"
+        >
+      </div>
+
+      <div class="categories">
+        <button class="category active" onclick="filterProducts('All',this)">All</button>
+        <button class="category" onclick="filterProducts('Fashion',this)">Fashion</button>
+        <button class="category" onclick="filterProducts('Electronics',this)">Electronics</button>
+        <button class="category" onclick="filterProducts('Accessories',this)">Accessories</button>
+      </div>
+
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <section class="about" id="about">
+      <p class="tagline">WHY CHOOSE US?</p>
+      <h2>Shopping Made Simple.</h2>
+      <div class="benefits">
+        <div>🚚 <h3>Fast Delivery</h3><p>Quick and reliable delivery.</p></div>
+        <div>💎 <h3>Premium Quality</h3><p>Products selected with care.</p></div>
+        <div>💬 <h3>Customer Support</h3><p>We're here to help you.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+
+  <aside class="cart-panel" id="cart-panel">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button onclick="toggleCart()">✕</button>
+    </div>
+    <div id="cart-items"></div>
+    <div class="cart-footer">
+      <h3>Total: ₹<span id="cart-total">0</span></h3>
+      <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <footer>
+    <h2>MY<span>STORE.</span></h2>
+    <p>© 2026 My Website. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
